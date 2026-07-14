@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1: Minor Consent to Behavioral Health Care | Trauma Informed Oregon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Palette derived from the module deck theme:
+       ink #5B524D · teal #01837E · burnt orange #C2510A · rust #A54409 · neutrals #E4E1DF / #F2F2F2 */
+    --ink:#453E3A; --ink-soft:#5B524D; --paper:#FFFFFF; --wash:#F2F2F2;
+    --line:#E4E1DF; --accent:#C2510A;
+    --consent:#01837E; --consent-wash:#E8F4F3;
+    --involve:#A54409; --involve-wash:#FBF0E7;
+    --disclose:#5B524D; --disclose-wash:#F0EEEC;
+    --messy:#A54409; --messy-wash:#FBF2E4;
+    --ok:#01837E; --ok-wash:#E8F4F3;
+    --no:#B4442E; --no-wash:#FBEFEC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+  body{font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+  .serif{font-family:'Source Serif 4',Georgia,serif}
+  main{max-width:840px;margin:0 auto;padding:0 24px 80px}
+  a{color:var(--accent)}
+  button{font-family:inherit;font-size:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  /* header / nav */
+  header.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+  .topbar{max-width:840px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .topbar .who{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+  nav.steps{display:flex;gap:4px;flex-wrap:wrap}
+  nav.steps a{font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink-soft);padding:5px 10px;border-radius:999px;border:1px solid transparent}
+  nav.steps a:hover{background:var(--wash)}
+  nav.steps a.seen{color:var(--ink);border-color:var(--line)}
+  nav.steps a.now{background:var(--ink);color:#fff}
+
+  /* hero */
+  .hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:18px}
+  .hero h1{font-family:'Source Serif 4',serif;font-weight:700;font-size:clamp(34px,5.5vw,54px);line-height:1.08;letter-spacing:-0.01em;max-width:15ch}
+  .hero .sub{margin-top:20px;font-size:19px;color:var(--ink-soft);max-width:56ch}
+  .hero .meta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+  .chip{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--wash);color:var(--ink-soft);white-space:nowrap}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:12px;color:var(--ink-soft)}
+  .eyebrow.c{color:var(--consent)} .eyebrow.i{color:var(--involve)} .eyebrow.d{color:var(--disclose)}
+  h2{font-family:'Source Serif 4',serif;font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.15;margin-bottom:18px}
+  h3{font-family:'Source Serif 4',serif;font-weight:600;font-size:21px;margin:34px 0 10px}
+  p{margin-bottom:14px;max-width:66ch}
+  p.lead{font-size:19px;color:var(--ink-soft)}
+  ul.plain{list-style:none;margin:14px 0}
+  ul.plain li{padding:8px 0 8px 26px;position:relative;max-width:64ch}
+  ul.plain li::before{content:"";position:absolute;left:4px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  .note{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0;max-width:70ch}
+  .note strong{display:block;margin-bottom:4px}
+  .note.warn{background:var(--messy-wash);border-color:#E4CD9A}
+
+  /* stat row */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:26px 0}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:20px}
+  .stat .n{font-family:'Source Serif 4',serif;font-size:40px;font-weight:700;line-height:1;color:var(--consent)}
+  .stat .l{margin-top:8px;font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+
+  /* definition cards */
+  .defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:22px 0}
+  .def{border:1px solid var(--line);border-radius:12px;background:var(--paper);text-align:left;padding:16px 18px;transition:border-color .15s}
+  .def:hover{border-color:var(--ink-soft)}
+  .def .term{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .def .term::after{content:"+";font-size:20px;color:var(--accent);font-weight:400;line-height:1}
+  .def[aria-expanded="true"] .term::after{content:"–"}
+  .def .body{display:none;margin-top:10px;font-size:15px;color:var(--ink-soft);line-height:1.55}
+  .def[aria-expanded="true"] .body{display:block}
+  .def .chip{margin-top:10px}
+
+  /* three points */
+  .points{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+  .point{border-radius:12px;padding:22px;border:1px solid var(--line)}
+  .point.c{background:var(--consent-wash)} .point.i{background:var(--involve-wash)} .point.d{background:var(--disclose-wash)}
+  .point .pn{font-family:'Source Serif 4',serif;font-weight:700;font-size:20px;margin-bottom:6px}
+  .point.c .pn{color:var(--consent)} .point.i .pn{color:var(--involve)} .point.d .pn{color:var(--disclose)}
+  .point p{font-size:15px;color:var(--ink-soft);margin:0}
+
+  /* consent checker */
+  .tool{border:1px solid var(--line);border-radius:14px;padding:26px;margin:30px 0;background:var(--paper)}
+  .tool h3{margin-top:0}
+  .tool .row{margin:16px 0}
+  .tool .row .q{font-weight:600;font-size:15px;margin-bottom:8px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600;color:var(--ink)}
+  .opt:hover{border-color:var(--ink-soft)}
+  .opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .verdict{margin-top:18px;border-radius:10px;padding:16px 18px;font-size:15.5px;display:none;line-height:1.55}
+  .verdict.show{display:block}
+  .verdict.yes{background:var(--ok-wash);border:1px solid #BFDCC9}
+  .verdict.no{background:var(--no-wash);border:1px solid #E8C4BB}
+  .verdict.messy{background:var(--messy-wash);border:1px solid #E4CD9A}
+  .verdict .v{font-weight:700;display:block;margin-bottom:4px}
+
+  /* reflection */
+  .reflect{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:24px;margin:26px 0}
+  .reflect .rq{font-family:'Source Serif 4',serif;font-weight:600;font-size:19px;margin-bottom:12px}
+  .reflect textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:8px;padding:12px;font-family:inherit;font-size:15px;resize:vertical;background:var(--paper);color:var(--ink)}
+  .reflect .hint{font-size:13px;color:var(--ink-soft);margin-top:6px}
+  .reveal-btn{margin-top:14px;border:1.5px solid var(--ink);background:var(--paper);border-radius:8px;padding:9px 16px;font-weight:600;font-size:14.5px}
+  .reveal-btn:hover{background:var(--ink);color:#fff}
+  .revealed{display:none;margin-top:14px}
+  .revealed.show{display:block}
+  .revealed ul.plain li::before{background:var(--consent)}
+
+  /* speech bubbles */
+  .bubbles{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+  .bubble{font-size:15px;font-weight:500;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 16px;background:var(--wash)}
+
+  /* classify exercise */
+  .classify .item{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:10px 0}
+  .classify .stmt{font-size:15.5px;margin-bottom:10px;max-width:64ch}
+  .classify .fb{display:none;margin-top:10px;font-size:14.5px;border-radius:8px;padding:12px 14px}
+  .classify .fb.show{display:block}
+  .classify .fb.good{background:var(--ok-wash)}
+  .classify .fb.bad{background:var(--no-wash)}
+
+  /* scenarios */
+  .scenario{border:1px solid var(--line);border-radius:14px;margin:22px 0;overflow:hidden}
+  .scenario .shead{width:100%;text-align:left;background:var(--wash);border:none;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .scenario .shead:hover{background:#EAEFF1}
+  .scenario .shead .st{font-family:'Source Serif 4',serif;font-weight:700;font-size:19px}
+  .scenario .shead .arrow{font-size:20px;color:var(--accent);flex:none}
+  .scenario .sbody{display:none;padding:22px}
+  .scenario.open .sbody{display:block}
+  .scenario .story{font-size:16px;background:var(--paper);border-left:none;max-width:66ch;color:var(--ink);margin-bottom:6px}
+  .sq{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:10px}
+  .sq .qq{font-weight:600;margin-bottom:10px;font-size:15.5px;max-width:62ch}
+  .sq .ans{display:none;margin-top:12px;border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.55}
+  .sq .ans.show{display:block}
+  .sq .ans.yes{background:var(--ok-wash)} .sq .ans.no{background:var(--no-wash)} .sq .ans.messy{background:var(--messy-wash)}
+  .sq .ans .v{font-weight:700;display:block;margin-bottom:4px}
+
+  /* tfm quiz */
+  .tfm .sq .opts .opt.t[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+  .tfm .sq .opts .opt.f[aria-pressed="true"]{background:var(--no);border-color:var(--no)}
+  .tfm .sq .opts .opt.m[aria-pressed="true"]{background:var(--messy);border-color:var(--messy)}
+  .score{font-family:'Source Serif 4',serif;font-size:20px;font-weight:600;margin-top:18px;display:none}
+  .score.show{display:block}
+
+  /* certificate */
+  .cert-block{border:1.5px solid var(--ink);border-radius:14px;padding:28px;margin:30px 0}
+  .cert-block label{font-weight:600;font-size:15px;display:block;margin-bottom:8px}
+  .cert-block input{width:100%;max-width:380px;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-size:16px;font-family:inherit;color:var(--ink)}
+  .cert-block .actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px}
+  .btn-primary:hover{background:#C24E1C}
+  .privacy{font-size:13px;color:var(--ink-soft);margin-top:12px;max-width:60ch}
+
+  footer{padding:40px 24px;max-width:840px;margin:0 auto;font-size:14px;color:var(--ink-soft)}
+  footer p{margin-bottom:6px}
+
+  /* print certificate */
+  #print-cert{display:none}
+  @media print{
+    body *{visibility:hidden}
+    #print-cert, #print-cert *{visibility:visible}
+    #print-cert{display:block;position:fixed;inset:0;background:#fff;padding:14vh 10vw;text-align:center}
+    #print-cert .pc-org{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#C2510A}
+    #print-cert h1{font-family:'Source Serif 4',serif;font-size:34px;margin:28px 0 8px}
+    #print-cert .pc-name{font-family:'Source Serif 4',serif;font-size:44px;font-weight:700;margin:24px 0;border-bottom:2px solid #453E3A;display:inline-block;padding:0 32px 8px}
+    #print-cert .pc-detail{font-size:16px;color:#5B524D;max-width:60ch;margin:0 auto 8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topbar">
+    <span class="who">TIO · Module 1</span>
+    <nav class="steps" aria-label="Module sections">
+      <a href="#welcome">Welcome</a>
+      <a href="#definitions">Definitions</a>
+      <a href="#framework">Three Points</a>
+      <a href="#consent">Consent</a>
+      <a href="#involvement">Involvement</a>
+      <a href="#disclosure">Disclosure</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#summary">True · False · Messy</a>
+      <a href="#wrapup">Wrap-Up</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero" id="welcome">
+  <div class="kicker">Trauma Informed Oregon · For Behavioral Health Providers</div>
+  <h1>Minor Consent to Behavioral Health Care</h1>
+  <p class="sub">What Oregon law says about young people's ability to consent to their own behavioral health care — and how to apply it with a trauma informed lens. Work through this on your own, with your team, or in supervision.</p>
+  <div class="meta">
+    <span class="chip">ORS 109.675</span>
+    <span class="chip">ORS 109.680</span>
+    <span class="chip">OAR 309-008-0200</span>
+    <span class="chip">42 CFR 2.14(a)</span>
+  </div>
+  <div class="note warn" style="margin-top:32px">
+    <strong>Before we go further</strong>
+    This training is for educational purposes only. Follow your organization's policies and stay within your professional scope of practice when applying anything here. This is not legal advice, and it does not replace clinical consultation or supervision.
+  </div>
+</div>
+
+<section>
+  <div class="eyebrow">Grounding</div>
+  <h2>Mental health is a basic right</h2>
+  <p class="lead serif">"Mental health is a basic human right for all people. Everyone, whoever and wherever they are, has a deserving and inherent right to the highest attainable standard of mental health."<br><span style="font-size:15px;font-family:'Public Sans',sans-serif">— World Health Organization, 2023</span></p>
+  <div class="stats">
+    <div class="stat"><div class="n">60%</div><div class="l">of Oregon's 8th and 11th graders have a positive view of their mental and emotional health (Oregon SHS, 2025)</div></div>
+    <div class="stat"><div class="n">1 in 5</div><div class="l">11th graders report emotional or mental health care needs that were not met during the past year</div></div>
+  </div>
+  <p>Oregon's minor consent to behavioral health services policy is one tool for satisfying that inherent right. It is not the whole solution — but it is a meaningful piece of removing barriers to access.</p>
+  <div class="note">
+    <strong>Navigating this content: the TIO lens</strong>
+    As you move through each concept, keep asking: <em>How might this help? How might this hurt? How might identity influence impact?</em> Hold those questions for young people, parents and guardians, providers, organizations, and peers and natural supports. Who else would you include?
+  </div>
+</section>
+
+<section id="definitions">
+  <div class="eyebrow">Section 1</div>
+  <h2>Definitions</h2>
+  <p class="lead">The language we'll use throughout this module. Select each term to open it.</p>
+  <div class="defs">
+    <button class="def" aria-expanded="false"><span class="term">OAR</span><span class="body">Oregon Administrative Rules, often called just "Administrative Rules." Created by entities with rulemaking authority to implement or interpret their specific statutes.</span></button>
+    <button class="def" aria-expanded="false"><span class="term">ORS</span><span class="body">Oregon Revised Statutes — the official collection of laws enacted by the Oregon legislative assembly or through citizen initiatives.</span></button>
+    <button class="def" aria-expanded="false"><span class="term">Provider</span><span class="body">An individual, organizational provider, or Community Mental Health Program holding a current certificate to provide outpatient behavioral health treatment or prevention services.<span class="chip">ORS 430.637</span></span></button>
+    <button class="def" aria-expanded="false"><span class="term">Behavioral Health</span><span class="body">Mental health, mental illness, addictive health, and addiction and gambling disorders.<span class="chip">OAR 309-008-0200</span></span></button>
+    <button class="def" aria-expanded="false"><span class="term">Outpatient Therapy</span><span class="body">Medically appropriate services to an individual — and when appropriate, their family or significant other — for the treatment of a behavioral health diagnosis. <em>Subject to change.</em></span></button>
+    <button class="def" aria-expanded="false"><span class="term">Minor</span><span class="body">Someone 14 years of age or older, as it pertains to access to behavioral health care, with exclusions for emancipated minors. "Minor" is a legal term — outside of quoting statute, this module says "young person" or "youth."<span class="chip">ORS 109.675</span></span></button>
+    <button class="def" aria-expanded="false"><span class="term">Guardian</span><span class="body">An individual granted guardianship of a child through a judgment of the court.<span class="chip">OAR 413-0700</span></span></button>
+    <button class="def" aria-expanded="false"><span class="term">Parent</span><span class="body">The genetic or adoptive mother and the legal parent of the child. A legal parent has adopted the child or has parentage established or declared under ORS 109.</span></button>
+  </div>
+</section>
+
+<section id="framework">
+  <div class="eyebrow">The Framework</div>
+  <h2>Three points of emphasis</h2>
+  <p class="lead">Everything in this module organizes around three core questions. Keep these buckets in mind — they structure the rest of your learning.</p>
+  <div class="points">
+    <div class="point c"><div class="pn">1 · Consent</div><p>Who can consent to which types of treatment?</p></div>
+    <div class="point i"><div class="pn">2 · Involvement</div><p>When and how are parents or guardians involved?</p></div>
+    <div class="point d"><div class="pn">3 · Disclosure</div><p>What are the rules around sharing information, records, and documentation?</p></div>
+  </div>
+</section>
+
+<section id="consent">
+  <div class="eyebrow c">Point One</div>
+  <h2>About consent</h2>
+  <p><strong>Consent is giving permission to receive a service.</strong> In the helping professions, the consent process is expected to be <strong>voluntary</strong> — without coercion, intimidation, or pressure — and <strong>informed</strong> — the person understands the purpose, risks, benefits, and limitations. Consider the multiple ways information may be received due to age, developmental level, abilities, and learning styles, and modify accordingly: videos, visuals, stories.</p>
+  <h3>The core rule</h3>
+  <p>A minor who is <strong>14 or older</strong> may access outpatient mental health and substance use services <strong>without parent or guardian consent</strong> (ORS 109.675). A parent or guardian can still consent to behavioral health care on the young person's behalf. This law is intended to <strong>increase access</strong> to behavioral health care — a basic human right. Keep that purpose in front of you as you navigate the complexity of applying it.</p>
+
+  <div class="tool" id="checker">
+    <h3>Check it: can they consent on their own?</h3>
+    <p style="font-size:15px;color:var(--ink-soft)">Choose an age and a service type to see how Oregon's framework applies.</p>
+    <div class="row"><div class="q">Age of the young person</div>
+      <div class="opts" data-group="age">
+        <button class="opt" data-val="under14">Under 14</button>
+        <button class="opt" data-val="14plus">14–17</button>
+      </div>
+    </div>
+    <div class="row"><div class="q">Type of service</div>
+      <div class="opts" data-group="svc">
+        <button class="opt" data-val="outpatient">Outpatient MH / SUD</button>
+        <button class="opt" data-val="residential">Residential / day treatment</button>
+        <button class="opt" data-val="methadone">Methadone treatment</button>
+      </div>
+    </div>
+    <div class="verdict" id="verdict" role="status"></div>
+  </div>
+
+  <div class="note">
+    <strong>Outpatient services FAQ</strong>
+    "What are outpatient services — am I doing outpatient services?" Outpatient therapy means medically appropriate services for the treatment of a behavioral health diagnosis. Methadone treatment, even when outpatient, is <em>not</em> covered under minor consent to behavioral health care. If you're unsure, ask your organization.
+  </div>
+
+  <div class="reflect">
+    <div class="rq">When might it help a young person to access care without a parent or guardian's consent?</div>
+    <textarea aria-label="Your reflection" placeholder="Take one minute. Write what comes to mind…"></textarea>
+    <div class="hint">Your writing stays on this page only — nothing is saved or sent.</div>
+    <button class="reveal-btn" data-reveal="r1">Compare with examples</button>
+    <div class="revealed" id="r1">
+      <ul class="plain">
+        <li>A parent or guardian is unavailable due to work or location, or doesn't feel safe engaging with the agency or system.</li>
+        <li>The young person doesn't want to burden their parent or guardian.</li>
+        <li>The guardian doesn't read or understand the language services are provided in.</li>
+        <li>It would be unsafe for the young person if the guardian found out.</li>
+        <li>The young person and responsible adult hold different beliefs about medications.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="reflect">
+    <div class="rq">And the flip side: when might a parent or guardian want services that the young person doesn't?</div>
+    <textarea aria-label="Your reflection" placeholder="Take one minute. Write what comes to mind…"></textarea>
+    <div class="hint">Your writing stays on this page only — nothing is saved or sent.</div>
+    <button class="reveal-btn" data-reveal="r2">Compare with examples</button>
+    <div class="revealed" id="r2">
+      <ul class="plain">
+        <li>The parent or guardian has their own experience with therapy and knows its value.</li>
+        <li>They're scared for their young person's safety and wellbeing.</li>
+        <li>The young person is worried about stigma, or feels they're okay and these services aren't what they need.</li>
+        <li>Symptoms are severe enough that the young person isn't aware of the need — or doesn't feel they deserve care.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>How a young person might say "no"</h3>
+  <p>Increasing access is not the same as engaging young people and families. A "no" can sound like:</p>
+  <div class="bubbles">
+    <span class="bubble">"This is sus"</span>
+    <span class="bubble">"I am not going, so you can just read on me!"</span>
+    <span class="bubble">"I am not having a menty b — so no"</span>
+    <span class="bubble">"Hot take, still no"</span>
+    <span class="bubble">"My side-eye is my answer"</span>
+    <span class="bubble">"I am not going"</span>
+  </div>
+  <h3>What can you do with a "no"?</h3>
+  <ul class="plain">
+    <li>Honor that the young person knows what they need — it may include different supports and services. Help link them to those resources.</li>
+    <li>Offer services to the parents or guardians.</li>
+    <li>Invite the young person to visit the site, or offer different places for services.</li>
+    <li>Evaluate whether your spaces, places, and processes are actually youth centered.</li>
+    <li>Assist with planning or supports while the youth is deciding what to do.</li>
+  </ul>
+  <div class="note warn">
+    <strong>Take extra care: guardians can consent to services</strong>
+    Oregon law does allow parents and guardians to consent to services for youth under 18 — without the youth's consent. This is usually when young children may not understand the services enough to consent, or when a youth needs more intensive services such as day treatment or residential care for their safety. It is always best to have everyone in the family involved in building the intervention plan.
+  </div>
+  <h3>Consent best practices</h3>
+  <ul class="plain">
+    <li>Talk openly and often about who can consent to what type of care.</li>
+    <li>Provide information about consent in multiple languages and formats.</li>
+    <li>Assess how inclusive your consent processes are.</li>
+    <li>Involve youth and guardians or parents as much as is safe.</li>
+  </ul>
+</section>
+
+<section id="involvement">
+  <div class="eyebrow i">Point Two</div>
+  <h2>About involvement</h2>
+  <p><strong>Providers are required to involve the parent or guardian in the minor's care, prior to the end of services, unless there are clear and documented clinical reasons not to.</strong></p>
+  <div class="note">
+    <strong>Where it gets genuinely murky — and we name that honestly</strong>
+    What does "involve" actually mean? What's sufficient to meet the standard? What does "prior to the end of services" mean — how soon before the end? What counts as "clinical reasons"? There are not clear, definitive answers to these questions. What follows is guidance for navigating the ambiguity.
+  </div>
+  <p class="serif" style="font-size:22px;font-weight:600;margin:26px 0">How we do the work <em>is</em> the work.</p>
+  <p>You are not alone in this. Lean on <strong>supervision</strong>, <strong>consultation</strong>, and <strong>colleagues</strong>. Much of our work is grounded in honoring and working with complexity — we have the skills for this.</p>
+  <h3>Centering safety and care</h3>
+  <ul class="plain">
+    <li>Consult with the young person, your supervisor, and your organization's policies, procedures, and best practices.</li>
+    <li>Involvement is <strong>not</strong> necessary when parents refuse, when it is clinically contraindicated, or when the minor was abused by the guardians — including exposure to domestic violence.</li>
+    <li><strong>Document your rationale</strong> for including or excluding parents and guardians.</li>
+  </ul>
+  <div class="reflect">
+    <div class="rq">Pause and reflect: what are examples of "clinically contraindicated"?</div>
+    <textarea aria-label="Your reflection" placeholder="Generate your own examples before moving forward…"></textarea>
+    <div class="hint">Your writing stays on this page only — nothing is saved or sent.</div>
+  </div>
+  <h3>Involvement in practice</h3>
+  <p>Involving parents and guardians can be done in different ways — and having the young person lead the effort is itself a trauma informed practice. Some examples:</p>
+  <ul class="plain">
+    <li>Including everyone in family therapy.</li>
+    <li>Parents or guardians attending parts of sessions — the last 20 minutes, or every other session.</li>
+    <li>The young person leading a shared meeting, or informing the parents or guardians themselves.</li>
+  </ul>
+  <p>What other ideas do you have for implementing involvement?</p>
+</section>
+
+<section id="disclosure">
+  <div class="eyebrow d">Point Three</div>
+  <h2>About disclosure</h2>
+  <p><strong>Disclosure</strong> is sharing "relevant information regarding the minor's diagnosis and treatment to the minor's parent or legal guardian" (ORS 109.680). How do you understand the difference between disclosure and <em>confidentiality</em>?</p>
+  <div class="note warn">
+    <strong>Disclosure requires its own consent</strong>
+    Consent to disclosure is required <em>in addition to</em> consent to behavioral health services. A youth consenting to treatment has not automatically consented to have information disclosed. And for substance use disorder treatment, federal law adds a layer: if a youth has consented to their own treatment under state law, the youth must consent to disclosure of those records (42 CFR 2.14(a)). Consult your legal counsel about how federal and state law intersect.
+  </div>
+
+  <h3>Required, or not required? You decide.</h3>
+  <p style="font-size:15px;color:var(--ink-soft)">For each situation, decide whether disclosure to a parent or guardian is required or not required — then check yourself.</p>
+  <div class="classify">
+    <div class="item">
+      <div class="stmt">You reasonably believe the individual has abused or neglected the minor, including subjecting them to domestic violence.</div>
+      <div class="opts" data-answer="not">
+        <button class="opt" data-val="req">Required</button>
+        <button class="opt" data-val="not">Not required</button>
+      </div>
+      <div class="fb" data-fb>You do <strong>not</strong> have to disclose here. The same is true when disclosure could endanger the minor, or when you determine it isn't in the minor's best interest. Document your rationale.</div>
+    </div>
+    <div class="item">
+      <div class="stmt">The minor must be admitted to a detoxification program.</div>
+      <div class="opts" data-answer="req">
+        <button class="opt" data-val="req">Required</button>
+        <button class="opt" data-val="not">Not required</button>
+      </div>
+      <div class="fb" data-fb>Disclosure is <strong>required</strong> regardless of the young person's consent when the minor must be admitted to a detoxification program (ORS 109.680). Document your rationale.</div>
+    </div>
+    <div class="item">
+      <div class="stmt">The minor is at risk of suicide and inpatient care is not necessary or practical.</div>
+      <div class="opts" data-answer="req">
+        <button class="opt" data-val="req">Required</button>
+        <button class="opt" data-val="not">Not required</button>
+      </div>
+      <div class="fb" data-fb>Disclosure is <strong>required</strong> here (ORS 109.680) — as it also is when it's clinically appropriate and in the minor's best interests. Document your rationale.</div>
+    </div>
+    <div class="item">
+      <div class="stmt">You determine that disclosure is not in the minor's best interest.</div>
+      <div class="opts" data-answer="not">
+        <button class="opt" data-val="req">Required</button>
+        <button class="opt" data-val="not">Not required</button>
+      </div>
+      <div class="fb" data-fb><strong>Not required.</strong> When you determine disclosure isn't in the minor's best interest, you do not have to disclose. Document your rationale.</div>
+    </div>
+  </div>
+
+  <h3>How might a guardian find out anyway?</h3>
+  <p>There are ways a parent or guardian could learn about care outside formal disclosure — worth naming with young people up front:</p>
+  <ul class="plain">
+    <li>The young person tells them directly.</li>
+    <li>A provider deems it necessary to tell them.</li>
+    <li>The guardian sees the young person getting care — at school pickup, or because there's only one clinic in town.</li>
+    <li>The services show up on insurance billing or a bill from the provider.</li>
+  </ul>
+  <h3>Disclosure best practices</h3>
+  <ul class="plain">
+    <li>Be transparent with young people and families about legal obligations and your preferences about disclosure.</li>
+    <li>Share how families and young people will be notified about any requests for disclosure — and your response.</li>
+    <li>Continue to revisit and revise disclosure agreements over time. This is not a one-time conversation.</li>
+  </ul>
+</section>
+
+<section id="scenarios">
+  <div class="eyebrow">Section 6</div>
+  <h2>Scenarios</h2>
+  <p class="lead">Apply everything you've covered. Answer each question for yourself before revealing the suggested response.</p>
+
+  <div class="scenario">
+    <button class="shead" aria-expanded="false"><span class="st">Scenario 1 · The self-referred 14-year-old</span><span class="arrow">+</span></button>
+    <div class="sbody">
+      <p class="story">A 14-year-old initiates their own outpatient therapy at school; they do not want their parents involved. No physical or sexual abuse is reported. The teen says their parents don't understand them, and they feel isolated and alone at home. The therapist diagnoses depression with some suicidal ideation — no plan — and recommends treatment.</p>
+      <div class="sq"><div class="qq">Can the 14-year-old consent to the recommended treatment?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans yes"><span class="v">Yes.</span>There is no immediate risk of suicide, and no need for inpatient or residential treatment — this falls within their consent authority.</div>
+      </div>
+      <div class="sq"><div class="qq">Do you need to notify the parents at some point? Why or why not?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans messy"><span class="v">With what we currently know — yes, by the end of treatment.</span>If you were to learn the guardian was or is abusive, or that harm is possible if they're notified, you would not notify. Document this.</div>
+      </div>
+      <div class="sq"><div class="qq">The youth consents to you talking with their parents, and the parents request your treatment notes to consult with their pediatrician. Do you provide them?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans messy"><span class="v">Slow down first.</span>Revisit your original agreement about disclosure. Talk with the youth and family about the purpose and any concerns. Request a release of information.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <button class="shead" aria-expanded="false"><span class="st">Scenario 2 · The quiet intake</span><span class="arrow">+</span></button>
+    <div class="sbody">
+      <p class="story">A 16-year-old and their parents attend an intake assessment for therapy. The young person shares that they're not interested in services and stays quiet for the rest of the intake. Their parents report grades dropping over six months, skipped classes, a fight at school last week, and a recent breakup.</p>
+      <div class="sq"><div class="qq">Can you see this minor for treatment?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans messy"><span class="v">You can — but question the clinical efficacy.</span>The minor doesn't have to consent for you to legally provide services, but they'd have to actually show up and engage, and that's not likely if they're not on board.</div>
+      </div>
+      <div class="sq"><div class="qq">What are best practices at this time?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans yes"><span class="v">Keep doors open.</span>Offer to meet with the entire family for a few sessions. Offer to meet with just the parents. Offer the minor a few sessions to "check it out." Provide resources such as youth-run peer groups and parent support groups.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <button class="shead" aria-expanded="false"><span class="st">Scenario 3 · Residential treatment</span><span class="arrow">+</span></button>
+    <div class="sbody">
+      <p class="story">A 14-year-old is brought to residential treatment by her legal guardian, who reports she has been leaving home at night to meet men from the internet, has begun using drugs, and is cutting her upper arm. Her outpatient therapist diagnosed PTSD related to early childhood experiences.</p>
+      <div class="sq"><div class="qq">Can the minor refuse treatment?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans messy"><span class="v">Yes — and the guardian can still consent.</span>The young person can also consent to treatment herself, and the guardian must be involved because it's a residential service.</div>
+      </div>
+      <div class="sq"><div class="qq">Can the guardians consent to treatment?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans yes"><span class="v">Yes — the guardian must consent</span> because this is a residential service.</div>
+      </div>
+      <div class="sq"><div class="qq">Can the provider deny treatment?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans messy"><span class="v">Only for capacity reasons.</span>A residential facility can deny admission if it cannot meet the young person's needs or lacks a bed. It cannot deny care solely because of a child's intellectual or developmental disability, or because the young person does not consent to treatment.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <button class="shead" aria-expanded="false"><span class="st">Scenario 4 · The psychiatrist appointment</span><span class="arrow">+</span></button>
+    <div class="sbody">
+      <p class="story">A 14-year-old makes an appointment with a psychiatrist at a local health clinic because they feel anxious all the time, have trouble sleeping, and have nightmares about dying. They don't want to tell their parents, who weren't raised with an understanding of mental health and would worry that their child is talking to a stranger.</p>
+      <div class="sq"><div class="qq">Can the psychiatrist treat the young person without parental consent?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans yes"><span class="v">Yes.</span>A 14-year-old can consent to behavioral health care, and this includes psychiatric services.</div>
+      </div>
+      <div class="sq"><div class="qq">Can the psychiatrist prescribe medications without parental consent?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans yes"><span class="v">Yes.</span>Best practice is still to include parents and guardians in that conversation when possible.</div>
+      </div>
+      <div class="sq"><div class="qq">Does the psychiatrist need to involve the parents at some point?</div>
+        <button class="reveal-btn" data-ansreveal>Reveal suggested answer</button>
+        <div class="ans messy"><span class="v">Yes — unless it would cause harm</span> to the young person. Document your rationale either way.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="summary" class="tfm">
+  <div class="eyebrow">Section 7</div>
+  <h2>True, false, and messy</h2>
+  <p class="lead">Because the honest answer isn't always binary. Answer all five, then see your score.</p>
+
+  <div class="sq" data-correct="f"><div class="qq">Can an outpatient service refuse service to a young person because they did not consent under ORS 109.675?</div>
+    <div class="opts"><button class="opt t" data-val="t">True</button><button class="opt f" data-val="f">False</button><button class="opt m" data-val="m">Messy</button></div>
+    <div class="ans no"><span class="v">False — no.</span>An outpatient service cannot refuse service on that basis.</div>
+  </div>
+  <div class="sq" data-correct="f"><div class="qq">Consent to treatment is the same as consent to release records.</div>
+    <div class="opts"><button class="opt t" data-val="t">True</button><button class="opt f" data-val="f">False</button><button class="opt m" data-val="m">Messy</button></div>
+    <div class="ans no"><span class="v">False.</span>They are separate consents — and be aware of the special federal rules for substance use disorder records (42 CFR 2.14(a)).</div>
+  </div>
+  <div class="sq" data-correct="m"><div class="qq">Notifying a parent or guardian about services by sending a letter is sufficient.</div>
+    <div class="opts"><button class="opt t" data-val="t">True</button><button class="opt f" data-val="f">False</button><button class="opt m" data-val="m">Messy</button></div>
+    <div class="ans messy"><span class="v">Messy — technically yes, but not ideal.</span>A letter can meet the requirement, and it's far from best practice for genuine involvement.</div>
+  </div>
+  <div class="sq" data-correct="f"><div class="qq">A residential facility can see a young person if the young person consents to treatment, but the guardian does not.</div>
+    <div class="opts"><button class="opt t" data-val="t">True</button><button class="opt f" data-val="f">False</button><button class="opt m" data-val="m">Messy</button></div>
+    <div class="ans no"><span class="v">False — no.</span>Residential services require guardian consent.</div>
+  </div>
+  <div class="sq" data-correct="t"><div class="qq">Involving parents and guardians is best practice.</div>
+    <div class="opts"><button class="opt t" data-val="t">True</button><button class="opt f" data-val="f">False</button><button class="opt m" data-val="m">Messy</button></div>
+    <div class="ans yes"><span class="v">True.</span>When it is psychologically and physically safe to do so, involvement supports better outcomes.</div>
+  </div>
+  <div class="score" id="score" role="status"></div>
+</section>
+
+<section id="wrapup" style="border-bottom:none">
+  <div class="eyebrow">Wrap-Up</div>
+  <h2>Thank you for all you do</h2>
+  <p class="lead serif">"Mental health is a basic human right for all people. Everyone, whoever and wherever they are, has a deserving and inherent right to the highest attainable standard of mental health."</p>
+  <h3>Where to seek more help</h3>
+  <ul class="plain">
+    <li>Your supervisor</li>
+    <li>Organizational policies and procedures</li>
+    <li>Your professional organization</li>
+    <li>Legal counsel</li>
+  </ul>
+
+  <div class="cert-block">
+    <h3 style="margin-top:0">Record your completion</h3>
+    <label for="certname">Your name as you'd like it to appear</label>
+    <input type="text" id="certname" autocomplete="name" placeholder="e.g., Jordan Rivera, LCSW">
+    <div class="actions">
+      <button class="btn-primary" id="printcert">Print certificate</button>
+    </div>
+    <p class="privacy">This page collects no data. Your name is used only to render the certificate on your device and is never stored or transmitted.</p>
+  </div>
+
+  <h3>Citations and further reading</h3>
+  <p style="font-size:14.5px;color:var(--ink-soft)">World Health Organization (2023), Mental health: promoting and protecting human rights · Shah P, Thornton I, Kopitnik NL, et al., Informed Consent, StatPearls (updated Nov 2024) · Understanding Minor Consent and Confidentiality in Health Care in Oregon · Parental Involvement in Adolescent Psychological Interventions: A Meta-analysis, Clinical Child and Family Psychology Review.</p>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Trauma Informed Oregon</strong> · Regional Research Institute for Human Services · Portland State University</p>
+  <p>This training is for educational purposes only and is not legal advice. Follow your organization's policies and your professional scope of practice.</p>
+</footer>
+
+<div id="print-cert" aria-hidden="true">
+  <div class="pc-org">Trauma Informed Oregon</div>
+  <h1>Certificate of Completion</h1>
+  <div class="pc-detail">This certifies that</div>
+  <div class="pc-name" id="pc-name">&nbsp;</div>
+  <div class="pc-detail">has completed <strong>Module 1: Minor Consent to Behavioral Health Care</strong>, a self-directed training for behavioral health care providers.</div>
+  <div class="pc-detail" id="pc-date"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Definition cards
+  document.querySelectorAll('.def').forEach(function(card){
+    card.addEventListener('click', function(){
+      var open = card.getAttribute('aria-expanded') === 'true';
+      card.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  // Reflection reveals
+  document.querySelectorAll('[data-reveal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-reveal'));
+      if(!target) return;
+      target.classList.toggle('show');
+      btn.textContent = target.classList.contains('show') ? 'Hide examples' : 'Compare with examples';
+    });
+  });
+
+  // Consent checker
+  var picks = { age: null, svc: null };
+  var verdict = document.getElementById('verdict');
+  function renderVerdict(){
+    if(!picks.age || !picks.svc){ verdict.className = 'verdict'; verdict.innerHTML=''; return; }
+    var cls, v, body;
+    if(picks.svc === 'methadone'){
+      cls='no'; v='No — not on their own.';
+      body='Methadone treatment, even when outpatient, is not covered under minor consent to behavioral health care. If you\'re unsure how a service is classified, ask your organization.';
+    } else if(picks.age === 'under14'){
+      cls='no'; v='No — not on their own.';
+      body='Minor consent to behavioral health care applies at 14 and older (ORS 109.675). A parent or guardian can consent to services on the young person\'s behalf.';
+    } else if(picks.svc === 'outpatient'){
+      cls='yes'; v='Yes.';
+      body='A young person 14 or older may access outpatient mental health and substance use services without parent or guardian consent (ORS 109.675). Remember: consent to treatment is separate from consent to disclosure.';
+    } else {
+      cls='messy'; v='It\'s layered.';
+      body='The young person can consent — and the guardian must also consent and be involved, because residential and day treatment services require it. Family involvement in building the plan is best practice.';
+    }
+    verdict.className = 'verdict show ' + cls;
+    verdict.innerHTML = '<span class="v">' + v + '</span>' + body;
+  }
+  document.querySelectorAll('#checker .opts').forEach(function(group){
+    var key = group.getAttribute('data-group');
+    group.querySelectorAll('.opt').forEach(function(opt){
+      opt.setAttribute('aria-pressed','false');
+      opt.addEventListener('click', function(){
+        group.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+        opt.setAttribute('aria-pressed','true');
+        picks[key] = opt.getAttribute('data-val');
+        renderVerdict();
+      });
+    });
+  });
+
+  // Disclosure classify
+  document.querySelectorAll('.classify .item').forEach(function(item){
+    var group = item.querySelector('.opts');
+    var correct = group.getAttribute('data-answer');
+    var fb = item.querySelector('[data-fb]');
+    group.querySelectorAll('.opt').forEach(function(opt){
+      opt.setAttribute('aria-pressed','false');
+      opt.addEventListener('click', function(){
+        group.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+        opt.setAttribute('aria-pressed','true');
+        var right = opt.getAttribute('data-val') === correct;
+        fb.className = 'fb show ' + (right ? 'good' : 'bad');
+        if(!right && fb.getAttribute('data-prefixed') !== '1'){
+          fb.innerHTML = '<strong>Not quite.</strong> ' + fb.innerHTML;
+          fb.setAttribute('data-prefixed','1');
+        }
+      });
+    });
+  });
+
+  // Scenario accordions
+  document.querySelectorAll('.scenario .shead').forEach(function(head){
+    head.addEventListener('click', function(){
+      var sc = head.parentElement;
+      var open = sc.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      head.querySelector('.arrow').textContent = open ? '–' : '+';
+    });
+  });
+
+  // Scenario answer reveals
+  document.querySelectorAll('[data-ansreveal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var ans = btn.parentElement.querySelector('.ans');
+      if(!ans) return;
+      ans.classList.toggle('show');
+      btn.textContent = ans.classList.contains('show') ? 'Hide suggested answer' : 'Reveal suggested answer';
+    });
+  });
+
+  // True / False / Messy quiz
+  var quiz = document.querySelectorAll('#summary .sq');
+  var answered = 0, correctCount = 0;
+  quiz.forEach(function(q){
+    var correct = q.getAttribute('data-correct');
+    var done = false;
+    q.querySelectorAll('.opt').forEach(function(opt){
+      opt.setAttribute('aria-pressed','false');
+      opt.addEventListener('click', function(){
+        q.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+        opt.setAttribute('aria-pressed','true');
+        q.querySelector('.ans').classList.add('show');
+        if(!done){
+          done = true; answered++;
+          if(opt.getAttribute('data-val') === correct) correctCount++;
+          if(answered === quiz.length){
+            var s = document.getElementById('score');
+            s.textContent = 'First-try score: ' + correctCount + ' of ' + quiz.length + '. The messy ones are messy on purpose — that\'s the work.';
+            s.classList.add('show');
+          }
+        }
+      });
+    });
+  });
+
+  // Certificate
+  document.getElementById('printcert').addEventListener('click', function(){
+    var name = document.getElementById('certname').value.trim() || '________________________';
+    document.getElementById('pc-name').textContent = name;
+    document.getElementById('pc-date').textContent = 'Completed ' + new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
+    window.print();
+  });
+
+  // Nav state on scroll
+  var navLinks = document.querySelectorAll('nav.steps a');
+  var sections = [];
+  navLinks.forEach(function(a){
+    var el = document.querySelector(a.getAttribute('href'));
+    if(el) sections.push({a:a, el:el});
+  });
+  function updateNav(){
+    var pos = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function(s){
+      if(s.el.offsetTop <= pos){ current = s; s.a.classList.add('seen'); }
+    });
+    sections.forEach(function(s){ s.a.classList.remove('now'); });
+    if(current) current.a.classList.add('now');
+  }
+  window.addEventListener('scroll', updateNav, {passive:true});
+  updateNav();
+})();
+</script>
+</body>
+</html>
