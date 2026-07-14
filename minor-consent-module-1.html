@@ -172,6 +172,301 @@
     #print-cert .pc-name{font-family:'Source Serif 4',serif;font-size:44px;font-weight:700;margin:24px 0;border-bottom:2px solid #453E3A;display:inline-block;padding:0 32px 8px}
     #print-cert .pc-detail{font-size:16px;color:#5B524D;max-width:60ch;margin:0 auto 8px}
   }
+
+  /* ===== WOW UPGRADE: visual experience layer ===== */
+  body{
+    background:
+      radial-gradient(circle at 8% 3%, rgba(194,81,10,.07), transparent 22%),
+      radial-gradient(circle at 92% 11%, rgba(1,131,126,.07), transparent 24%),
+      var(--paper);
+  }
+
+  .top{
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(255,255,255,.92);
+  }
+
+  .experience-hero{
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+  }
+  .experience-hero::before{
+    content:"";
+    position:absolute;
+    inset:-80px -120px auto auto;
+    width:420px;height:420px;
+    border-radius:42% 58% 58% 42% / 44% 41% 59% 56%;
+    background:
+      radial-gradient(circle at 30% 25%, #A8FF47 0 18%, transparent 19%),
+      radial-gradient(circle at 62% 58%, #FF4FB8 0 22%, transparent 23%),
+      radial-gradient(circle at 45% 42%, #F8F36B 0 30%, transparent 31%),
+      linear-gradient(145deg,#01837E,#C2510A 72%);
+    filter:blur(1px);
+    opacity:.28;
+    transform:rotate(12deg);
+  }
+  .experience-hero::after{
+    content:"";
+    position:absolute;
+    left:-90px;bottom:-100px;
+    width:330px;height:250px;
+    border:4px solid var(--ink);
+    border-radius:38% 62% 54% 46% / 57% 40% 60% 43%;
+    transform:rotate(-8deg);
+    opacity:.08;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+    gap:42px;
+    align-items:center;
+    z-index:1;
+  }
+  .hero-art{
+    position:relative;
+    min-height:360px;
+    display:grid;
+    place-items:center;
+  }
+  .art-frame{
+    width:min(100%,410px);
+    aspect-ratio:1/1;
+    border:5px solid var(--ink);
+    border-radius:11% 7% 10% 8% / 8% 11% 7% 10%;
+    transform:rotate(-1.5deg);
+    padding:14px;
+    background:#D5A51F;
+    box-shadow:18px 20px 0 rgba(69,62,58,.08);
+  }
+  .art-field{
+    width:100%;height:100%;
+    border:4px solid var(--ink);
+    border-radius:9% 12% 8% 11% / 11% 7% 12% 8%;
+    background:
+      radial-gradient(circle at 28% 22%, rgba(164,255,65,.95), transparent 26%),
+      radial-gradient(circle at 68% 40%, rgba(245,255,119,.88), transparent 29%),
+      radial-gradient(circle at 48% 76%, rgba(255,70,168,.93), transparent 34%),
+      linear-gradient(180deg,#20BE91 0%,#D7F14F 47%,#FF4AAB 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .art-field::before,
+  .art-field::after{
+    content:"";
+    position:absolute;
+    border:3px solid rgba(69,62,58,.85);
+    border-radius:50%;
+  }
+  .art-field::before{width:48%;height:48%;left:-12%;top:22%;transform:rotate(15deg)}
+  .art-field::after{width:42%;height:42%;right:-10%;bottom:6%;transform:rotate(-12deg)}
+  .art-copy{
+    position:absolute;
+    inset:auto 18px 18px 18px;
+    background:rgba(255,255,255,.89);
+    backdrop-filter:blur(8px);
+    padding:16px 18px;
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:12px;
+    font-weight:700;
+  }
+  .hero .sub{font-size:20px}
+  .hero-line{
+    font-family:'Source Serif 4',serif;
+    font-size:24px;
+    line-height:1.35;
+    margin:24px 0 0;
+    color:var(--ink);
+    max-width:30ch;
+  }
+  .hero-actions{
+    margin-top:30px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .btn-primary-link,.btn-secondary-link{
+    text-decoration:none;
+    font-weight:700;
+    border-radius:9px;
+    padding:11px 18px;
+    display:inline-block;
+  }
+  .btn-primary-link{background:var(--accent);color:#fff}
+  .btn-primary-link:hover{background:#A54409}
+  .btn-secondary-link{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+  .btn-secondary-link:hover{background:var(--ink);color:#fff}
+
+  .journey{
+    margin:30px 0 0;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;
+  }
+  .journey a{
+    text-decoration:none;
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 10px;
+    background:#fff;
+    min-height:88px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+  }
+  .journey a:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent);
+    box-shadow:0 8px 20px rgba(69,62,58,.08);
+  }
+  .journey .j-num{
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .journey strong{font-size:14px}
+
+  .framework-stage{
+    margin:28px 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .framework-card{
+    border-radius:18px;
+    padding:24px;
+    min-height:240px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 12px 30px rgba(69,62,58,.06);
+  }
+  .framework-card::after{
+    content:"";
+    position:absolute;
+    width:160px;height:160px;border-radius:50%;
+    right:-50px;bottom:-60px;
+    border:3px solid currentColor;
+    opacity:.13;
+  }
+  .framework-card .big{
+    font-family:'Source Serif 4',serif;
+    font-size:62px;
+    font-weight:700;
+    line-height:1;
+    opacity:.18;
+  }
+  .framework-card h3{margin:14px 0 10px}
+  .framework-card.c{background:linear-gradient(145deg,#E8F4F3,#fff);color:var(--consent)}
+  .framework-card.i{background:linear-gradient(145deg,#FBF0E7,#fff);color:var(--involve)}
+  .framework-card.d{background:linear-gradient(145deg,#F0EEEC,#fff);color:var(--disclose)}
+  .framework-card p{color:var(--ink-soft)}
+
+  .section-banner{
+    margin:0 0 26px;
+    padding:14px 18px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    background:#fff;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 6px 16px rgba(69,62,58,.05);
+  }
+  .section-banner .dot{
+    width:10px;height:10px;border-radius:50%;background:var(--accent)
+  }
+
+  .scenario{
+    box-shadow:0 14px 34px rgba(69,62,58,.06);
+    border-radius:18px;
+  }
+  .scenario .shead{
+    background:linear-gradient(135deg,#F5F1ED,#fff);
+    padding:21px 24px;
+  }
+  .scenario .st::before{
+    content:"CASE FILE";
+    display:block;
+    font-family:'Public Sans',sans-serif;
+    font-size:10px;
+    letter-spacing:.18em;
+    color:var(--accent);
+    margin-bottom:5px;
+  }
+  .scenario.open .shead{
+    background:linear-gradient(135deg,#FFF6EE,#F7F7F7);
+  }
+  .scenario .sbody{
+    background:
+      linear-gradient(180deg,rgba(242,242,242,.5),rgba(255,255,255,0) 130px);
+  }
+  .scenario .story{
+    font-size:17px;
+    line-height:1.7;
+    border-left:4px solid var(--accent);
+    padding-left:16px;
+  }
+  .sq{
+    background:#fff;
+    box-shadow:0 8px 18px rgba(69,62,58,.04);
+  }
+
+  .media-placeholder{
+    margin:24px 0;
+    border:1px dashed #CFC7C2;
+    border-radius:16px;
+    background:
+      linear-gradient(135deg,rgba(1,131,126,.06),rgba(194,81,10,.05));
+    padding:22px;
+  }
+  .media-placeholder strong{display:block;margin-bottom:6px}
+  .media-placeholder code{font-size:12px}
+
+  .checkpoint{
+    margin:24px 0;
+    padding:24px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#453E3A,#5B524D);
+    color:#fff;
+  }
+  .checkpoint p{color:#F4F1EF}
+  .checkpoint .small{font-size:13px;opacity:.8}
+
+  .float-progress{
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    z-index:40;
+    background:rgba(255,255,255,.94);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 12px;
+    box-shadow:0 10px 30px rgba(69,62,58,.14);
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink-soft);
+  }
+
+  @media(max-width:850px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-art{min-height:300px}
+    .journey{grid-template-columns:repeat(2,1fr)}
+    .framework-stage{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .journey{grid-template-columns:1fr}
+    .experience-hero{padding-top:54px}
+    .art-frame{max-width:330px}
+  }
+
 </style>
 </head>
 <body>
@@ -195,19 +490,47 @@
 
 <main>
 
-<div class="hero" id="welcome">
-  <div class="kicker">Trauma Informed Oregon · For Behavioral Health Providers</div>
-  <h1>Minor Consent to Behavioral Health Care</h1>
-  <p class="sub">What Oregon law says about young people's ability to consent to their own behavioral health care — and how to apply it with a trauma informed lens. Work through this on your own, with your team, or in supervision.</p>
-  <div class="meta">
-    <span class="chip">ORS 109.675</span>
-    <span class="chip">ORS 109.680</span>
-    <span class="chip">OAR 309-008-0200</span>
-    <span class="chip">42 CFR 2.14(a)</span>
+
+<div class="experience-hero" id="welcome">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">Trauma Informed Oregon · For Behavioral Health Providers</div>
+      <h1 class="serif">Minor Consent to Behavioral Health Care</h1>
+      <p class="hero-line"><strong>Consent. Involvement. Disclosure.</strong><br>Three words. A lot of complexity.</p>
+      <p class="sub">What Oregon law says about young people's ability to consent to their own behavioral health care — and how to apply it with a trauma informed lens.</p>
+      <div class="meta">
+        <span class="chip">ORS 109.675</span>
+        <span class="chip">ORS 109.680</span>
+        <span class="chip">OAR 309-008-0200</span>
+        <span class="chip">42 CFR 2.14(a)</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary-link" href="#journey-start">Begin the experience</a>
+        <a class="btn-secondary-link" href="#scenarios">Jump to practice</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-frame">
+        <div class="art-field">
+          <div class="art-copy">Law gives the framework.<br>Practice lives in the complexity.</div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="note warn" style="margin-top:32px">
+
+  <div class="note warn" style="margin-top:38px">
     <strong>Before we go further</strong>
     This training is for educational purposes only. Follow your organization's policies and stay within your professional scope of practice when applying anything here. This is not legal advice, and it does not replace clinical consultation or supervision.
+  </div>
+
+  <div class="journey" id="journey-start" aria-label="Learning journey">
+    <a href="#definitions"><span class="j-num">01</span><strong>Orient</strong></a>
+    <a href="#framework"><span class="j-num">02</span><strong>Three points</strong></a>
+    <a href="#consent"><span class="j-num">03</span><strong>Consent</strong></a>
+    <a href="#involvement"><span class="j-num">04</span><strong>Involvement</strong></a>
+    <a href="#disclosure"><span class="j-num">05</span><strong>Disclosure</strong></a>
+    <a href="#scenarios"><span class="j-num">06</span><strong>Practice</strong></a>
   </div>
 </div>
 
@@ -220,6 +543,10 @@
     <div class="stat"><div class="n">1 in 5</div><div class="l">11th graders report emotional or mental health care needs that were not met during the past year</div></div>
   </div>
   <p>Oregon's minor consent to behavioral health services policy is one tool for satisfying that inherent right. It is not the whole solution — but it is a meaningful piece of removing barriers to access.</p>
+  <div class="media-placeholder">
+    <strong>Optional media moment</strong>
+    Add a short Vimeo video, audio clip, or community perspective here later. This space is intentionally built into the course so media can be added without redesigning the page.
+  </div>
   <div class="note">
     <strong>Navigating this content: the TIO lens</strong>
     As you move through each concept, keep asking: <em>How might this help? How might this hurt? How might identity influence impact?</em> Hold those questions for young people, parents and guardians, providers, organizations, and peers and natural supports. Who else would you include?
@@ -246,14 +573,33 @@
   <div class="eyebrow">The Framework</div>
   <h2>Three points of emphasis</h2>
   <p class="lead">Everything in this module organizes around three core questions. Keep these buckets in mind — they structure the rest of your learning.</p>
-  <div class="points">
-    <div class="point c"><div class="pn">1 · Consent</div><p>Who can consent to which types of treatment?</p></div>
-    <div class="point i"><div class="pn">2 · Involvement</div><p>When and how are parents or guardians involved?</p></div>
-    <div class="point d"><div class="pn">3 · Disclosure</div><p>What are the rules around sharing information, records, and documentation?</p></div>
+  
+  <div class="framework-stage">
+    <div class="framework-card c">
+      <div class="big">1</div>
+      <h3>Consent</h3>
+      <p>Who can say yes to which types of treatment?</p>
+    </div>
+    <div class="framework-card i">
+      <div class="big">2</div>
+      <h3>Involvement</h3>
+      <p>When and how are parents or guardians involved?</p>
+    </div>
+    <div class="framework-card d">
+      <div class="big">3</div>
+      <h3>Disclosure</h3>
+      <p>What can be shared, with whom, and under what conditions?</p>
+    </div>
+  </div>
+  <div class="checkpoint">
+    <strong>Keep these three questions with you.</strong>
+    <p>As the legal details get layered, come back to the same three buckets: consent, involvement, and disclosure.</p>
+    <div class="small">You do not need to memorize everything at once. Build the map first.</div>
   </div>
 </section>
 
 <section id="consent">
+  <div class="section-banner"><span class="dot"></span>Part 1 of 3 · Consent</div>
   <div class="eyebrow c">Point One</div>
   <h2>About consent</h2>
   <p><strong>Consent is giving permission to receive a service.</strong> In the helping professions, the consent process is expected to be <strong>voluntary</strong> — without coercion, intimidation, or pressure — and <strong>informed</strong> — the person understands the purpose, risks, benefits, and limitations. Consider the multiple ways information may be received due to age, developmental level, abilities, and learning styles, and modify accordingly: videos, visuals, stories.</p>
@@ -347,6 +693,7 @@
 </section>
 
 <section id="involvement">
+  <div class="section-banner"><span class="dot"></span>Part 2 of 3 · Involvement</div>
   <div class="eyebrow i">Point Two</div>
   <h2>About involvement</h2>
   <p><strong>Providers are required to involve the parent or guardian in the minor's care, prior to the end of services, unless there are clear and documented clinical reasons not to.</strong></p>
@@ -378,6 +725,7 @@
 </section>
 
 <section id="disclosure">
+  <div class="section-banner"><span class="dot"></span>Part 3 of 3 · Disclosure</div>
   <div class="eyebrow d">Point Three</div>
   <h2>About disclosure</h2>
   <p><strong>Disclosure</strong> is sharing "relevant information regarding the minor's diagnosis and treatment to the minor's parent or legal guardian" (ORS 109.680). How do you understand the difference between disclosure and <em>confidentiality</em>?</p>
@@ -440,6 +788,7 @@
 </section>
 
 <section id="scenarios">
+  <div class="section-banner"><span class="dot"></span>Practice Lab · Case Files</div>
   <div class="eyebrow">Section 6</div>
   <h2>Scenarios</h2>
   <p class="lead">Apply everything you've covered. Answer each question for yourself before revealing the suggested response.</p>
@@ -735,6 +1084,22 @@
   }
   window.addEventListener('scroll', updateNav, {passive:true});
   updateNav();
+})();
+</script>
+
+<div class="float-progress" id="floatProgress">0% explored</div>
+<script>
+(function(){
+  var fp = document.getElementById('floatProgress');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  function updateFloatProgress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? Math.round((h.scrollTop / max) * 100) : 0;
+    fp.textContent = pct + '% explored';
+  }
+  window.addEventListener('scroll', updateFloatProgress, {passive:true});
+  updateFloatProgress();
 })();
 </script>
 </body>
